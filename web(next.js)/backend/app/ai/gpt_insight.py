@@ -9,10 +9,10 @@ try:
 except ImportError:
     HAS_GENAI = False
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "os.getenv("GEMINI_API_KEY", "")")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 def generate_ai_insight(indicator: str, region: str = "Sulawesi Tengah", data_summary: Dict[str, Any] = None) -> Dict[str, str]:
-    if HAS_GENAI:
+    if HAS_GENAI and GEMINI_API_KEY:
         try:
             client = genai.Client(api_key=GEMINI_API_KEY)
             prompt = f"""

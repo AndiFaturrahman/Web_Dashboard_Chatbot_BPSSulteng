@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Sistem &amp; Technical Design — STATIX Web (Next.js) BPS Sulawesi Tengah</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.58;
+      font-size: 10pt;
+      margin: 0;
+      padding: 24px;
+      background: #f8fafc;
+    }
+
+    .page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 40px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .no-print {
+      max-width: 900px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 9.5pt;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #F58220 0%, #EA580C 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 9.5pt;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-print:hover {
+      opacity: 0.92;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #EA580C 100%);
+      color: #ffffff;
+      padding: 28px 30px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(245, 130, 32, 0.25);
+      border: 1px solid rgba(253, 186, 116, 0.5);
+      color: #fed7aa;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header-banner h1 {
+      margin: 0 0 6px 0;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .header-banner h2 {
+      margin: 0 0 14px 0;
+      font-size: 11pt;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 9pt;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .meta-item strong {
+      color: #fdba74;
+    }
+
+    h2.section-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2.5px solid #F58220;
+      padding-bottom: 5px;
+      margin-top: 26px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+
+    h3.subsection-title {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #c2410c;
+      margin-top: 16px;
+      margin-bottom: 7px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 8.5pt;
+      overflow-x: auto;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+
+    .card {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 4px solid #F58220;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .card.info {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      border-left-color: #0284c7;
+    }
+
+    .card.success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: #10b981;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .kpi-box {
+      border: 1px solid #fed7aa;
+      background: #fffaf5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .kpi-box .val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #EA580C;
+    }
+
+    .kpi-box .lbl {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .arch-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: #ffffff;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page-container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <strong>Laporan Sistem STATIX Web (Next.js)</strong> — Siap cetak atau simpan sebagai PDF (<code>Ctrl + P</code> &rarr; <em>Save as PDF</em>).
+    </div>
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+
+  <div class="page-container">
+    <!-- COVER / HEADER BANNER -->
+    <div class="header-banner">
+      <div class="badge-top">Laporan Perancangan Teknis &amp; Sistem (Technical Design)</div>
+      <h1>STATIX Web — BPS Sulteng Insight AI (Next.js)</h1>
+      <h2>Portal Dashboard Statistik Eksekutif, Analitik Prediktif AI &amp; Asisten Cerdas BPS Provinsi Sulawesi Tengah</h2>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Instansi:</strong> Badan Pusat Statistik (BPS) Prov. Sulawesi Tengah</div>
+        <div class="meta-item"><strong>Domain Statistik:</strong> 7200 (13 Kab/Kota) &amp; 0000 (Nasional)</div>
+        <div class="meta-item"><strong>Direktori Sistem:</strong> <code>web(next.js)/</code> (Frontend + Backend)</div>
+        <div class="meta-item"><strong>Stack Utama:</strong> Next.js 15.1, React 18, Tailwind, FastAPI</div>
+        <div class="meta-item"><strong>Repositori:</strong> AndiFaturrahman/Web_Dashboard_Chatbot_BPSSulteng</div>
+        <div class="meta-item"><strong>Status Arsitektur:</strong> Fullstack + Resilient Standalone Fallback</div>
+      </div>
+    </div>
+
+    <!-- RINGKASAN ANGKA -->
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="val">12</div>
+        <div class="lbl">Halaman App Router</div>
+      </div>
+      <div class="kpi-box">
+        <div class="val">13</div>
+        <div class="lbl">Kab/Kota Terpetakan</div>
+      </div>
+      <div class="kpi-box">
+        <div class="val">4</div>
+        <div class="lbl">Modul Machine Learning</div>
+      </div>
+      <div class="kpi-box">
+        <div class="val">7</div>
+        <div class="lbl">Komponen Grafik SVG</div>
+      </div>
+    </div>
+
+    <!-- BAB 1 -->
+    <h2 class="section-title">1. Pendahuluan &amp; Tujuan Sistem</h2>
+    <p>
+      <strong>STATIX Web (versi Next.js)</strong> merupakan platform portal analitik data resmi dan kecerdasan buatan yang dikembangkan untuk mendukung diseminasi statistik strategis <strong>BPS Provinsi Sulawesi Tengah</strong>. Berbeda dengan prototipe eksploratif, versi Next.js dirancang berorientasi produksi dengan antarmuka responsif (desktop dan mobile), pemetaan tematik antarwilayah, empat modul <em>AI Predictive Analytics</em>, serta asisten percakapan cerdas <strong>STATIX BPS AI Assistant 2.0</strong>.
+    </p>
+    <div class="card">
+      <strong>Nilai Utama untuk Presentasi &amp; Operasional:</strong> Sistem mengusung pola <em>Resilient Fallback</em>. Frontend dapat didemonstrasikan secara mandiri (<em>standalone</em>) hanya dengan menjalankan Next.js karena seluruh endpoint analitik memiliki data cadangan terstruktur di <code>lib/ml_data.ts</code>, sementara chatbot terhubung langsung ke gateway RAG produksi di Vercel.
+    </div>
+
+    <!-- BAB 2 -->
+    <h2 class="section-title">2. Arsitektur Sistem &amp; Aliran Data</h2>
+    <p>
+      Arsitektur sistem memisahkan lapisan presentasi (Next.js 15 App Router), layanan analitik lokal (FastAPI), pipeline pelatihan model offline (<code>ml-pipeline/</code>), dan layanan chatbot RAG produksi.
+    </p>
+
+    <div class="arch-box">
+      <svg viewBox="0 0 820 270" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+        <!-- Client -->
+        <rect x="20" y="90" width="145" height="80" rx="10" fill="#0f172a" />
+        <text x="92" y="122" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="800">User / Presenter</text>
+        <text x="92" y="140" text-anchor="middle" fill="#e2e8f0" font-size="9">Desktop &amp; Mobile</text>
+        <text x="92" y="154" text-anchor="middle" fill="#94a3b8" font-size="8.5">Browser (:3000)</text>
+
+        <!-- Next.js -->
+        <rect x="215" y="65" width="190" height="130" rx="10" fill="#fff7ed" stroke="#F58220" stroke-width="2" />
+        <text x="310" y="90" text-anchor="middle" fill="#EA580C" font-size="11" font-weight="800">Next.js 15 Frontend</text>
+        <text x="310" y="108" text-anchor="middle" fill="#334155" font-size="9">12 Halaman App Router</text>
+        <text x="310" y="123" text-anchor="middle" fill="#334155" font-size="9">7 Custom SVG Charts + Peta</text>
+        <text x="310" y="138" text-anchor="middle" fill="#334155" font-size="9">FloatingChatbot (STATIX 2.0)</text>
+        <rect x="232" y="150" width="156" height="32" rx="6" fill="#ffedd5" stroke="#fdba74" />
+        <text x="310" y="169" text-anchor="middle" fill="#9a3412" font-size="8.5" font-weight="700">Fallback: lib/ml_data.ts (3s)</text>
+
+        <!-- FastAPI -->
+        <rect x="465" y="22" width="175" height="105" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" />
+        <text x="552" y="45" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800">FastAPI Backend (:8000)</text>
+        <text x="552" y="62" text-anchor="middle" fill="#334155" font-size="8.8">bps_service &amp; ml_service</text>
+        <text x="552" y="77" text-anchor="middle" fill="#334155" font-size="8.8">TTL Cache 24 Jam</text>
+        <text x="552" y="92" text-anchor="middle" fill="#334155" font-size="8.8">Gemini Insight Engine</text>
+        <text x="552" y="110" text-anchor="middle" fill="#0369a1" font-size="8" font-weight="700">Precomputed Models (.json)</text>
+
+        <!-- Vercel AI -->
+        <rect x="465" y="148" width="175" height="96" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8" />
+        <text x="552" y="172" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">AI Chatbot Gateway</text>
+        <text x="552" y="189" text-anchor="middle" fill="#334155" font-size="8.5">bps-ai-backend.vercel.app</text>
+        <text x="552" y="205" text-anchor="middle" fill="#334155" font-size="8.5">POST /api/v1/chat</text>
+        <text x="552" y="222" text-anchor="middle" fill="#047857" font-size="8" font-weight="700">RAG ChromaDB + Sitasi BPS</text>
+
+        <!-- ML Pipeline -->
+        <rect x="680" y="22" width="125" height="105" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <text x="742" y="46" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">ML Pipeline</text>
+        <text x="742" y="64" text-anchor="middle" fill="#475569" font-size="8.3">train_models.py</text>
+        <text x="742" y="79" text-anchor="middle" fill="#475569" font-size="8.3">master_dataset.csv</text>
+        <text x="742" y="94" text-anchor="middle" fill="#475569" font-size="8.3">(2015–2025)</text>
+        <text x="742" y="112" text-anchor="middle" fill="#475569" font-size="8">13 Kab/Kota</text>
+
+        <!-- Arrows -->
+        <line x1="165" y1="130" x2="210" y2="130" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+        <line x1="405" y1="100" x2="460" y2="75" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+        <line x1="405" y1="160" x2="460" y2="195" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+        <line x1="680" y1="75" x2="645" y2="75" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+      </svg>
+    </div>
+
+    <!-- BAB 3 -->
+    <h2 class="section-title">3. Stack Teknologi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Komponen</th>
+          <th style="width: 28%;">Teknologi &amp; Versi</th>
+          <th>Fungsi Teknis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend Core</strong></td>
+          <td>Next.js <code>15.1.0</code>, React <code>18.3.1</code>, TypeScript <code>5.6.3</code></td>
+          <td>App Router (12 route), rendering hybrid SSR/Client, kontrak tipe data ketat di <code>types/index.ts</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>UI &amp; Animasi</strong></td>
+          <td>Tailwind CSS <code>3.4.15</code>, Framer Motion <code>11.11.11</code>, Lucide <code>0.454.0</code></td>
+          <td>Tema warna resmi oranye BPS (<code>#F58220</code> / <code>#EA580C</code>), sidebar responsif &amp; bottom nav mobile.</td>
+        </tr>
+        <tr>
+          <td><strong>Backend Gateway</strong></td>
+          <td>FastAPI <code>0.115.0</code>, Uvicorn <code>0.31.0</code>, Pydantic <code>2.9.2</code></td>
+          <td>Penyedia endpoint REST statistik makro, agregasi 13 wilayah, dan inferensi ML JSON.</td>
+        </tr>
+        <tr>
+          <td><strong>AI &amp; Data Science</strong></td>
+          <td><code>google-genai</code> <code>0.3.0</code>, Pandas <code>2.2.3</code>, NumPy <code>2.1.2</code></td>
+          <td>Generasi narasi AI insight (Gemini 2.5 Flash) dan pelatihan model forecasting, clustering, anomali.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BAB 4 -->
+    <h2 class="section-title">4. Spesifikasi Modul &amp; 12 Halaman Aplikasi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Kategori</th>
+          <th style="width: 17%;">Route</th>
+          <th>Deskripsi Modul &amp; Komponen Kunci</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Menu Utama</td>
+          <td><code>/</code></td>
+          <td><strong>Beranda</strong> — Hero section pengenalan ekosistem STATIX BPS Sulawesi Tengah.</td>
+        </tr>
+        <tr>
+          <td>Menu Utama</td>
+          <td><code>/dashboard</code></td>
+          <td><strong>Dashboard Eksekutif</strong> — 6 KPI utama Sulteng vs Nasional, <em>Heatmap</em> 13 wilayah, <em>Spider Radar</em> 6 pilar, <em>Donut Chart</em> pangsa ekonomi, dan AI Briefing.</td>
+        </tr>
+        <tr>
+          <td>Menu Utama</td>
+          <td><code>/peta</code></td>
+          <td><strong>Peta Tematik Spasial</strong> — Peta vektor SVG interaktif 13 Kab/Kota dengan 5 mode indikator (Pertumbuhan PDRB, Kemiskinan, IPM, PDRB, NTP) dan legenda dinamis.</td>
+        </tr>
+        <tr>
+          <td>Menu Utama</td>
+          <td><code>/ai-insight</code></td>
+          <td><strong>AI Insight Studio</strong> — Ringkasan otomatis 5 bagian (<em>summary, trend, best_region, lowest_region, recommendation</em>).</td>
+        </tr>
+        <tr>
+          <td>AI Predictive</td>
+          <td><code>/forecasting</code></td>
+          <td><strong>AI Forecasting</strong> — Proyeksi 2026–2030 untuk 6 indikator per kabupaten/kota lengkap dengan pita <em>95% Confidence Interval</em> dan skor MAPE.</td>
+        </tr>
+        <tr>
+          <td>AI Predictive</td>
+          <td><code>/clustering</code></td>
+          <td><strong>Cluster Daerah</strong> — K-Means 4 tipologi wilayah (Cluster A–D) dengan filter interaktif dan plot proyeksi 2D PCA.</td>
+        </tr>
+        <tr>
+          <td>AI Predictive</td>
+          <td><code>/anomaly</code></td>
+          <td><strong>Deteksi Anomali</strong> — Pemindaian <em>Isolation Forest</em> terhadap 13 wilayah; mendeteksi 3 outlier utama (Morowali, Morowali Utara, Donggala).</td>
+        </tr>
+        <tr>
+          <td>AI Predictive</td>
+          <td><code>/simulator</code></td>
+          <td><strong>Simulator Kebijakan</strong> — Pengatur slider anggaran pendidikan, infrastruktur, proyek industri, dan bantuan UMKM dengan kalkulasi dampak IPM, kemiskinan, PDRB &amp; rincian SHAP.</td>
+        </tr>
+        <tr>
+          <td>Indikator BPS</td>
+          <td><code>/pdrb</code>, <code>/ipm</code>, <code>/kemiskinan</code>, <code>/penduduk</code></td>
+          <td><strong>Analisis Sektoral</strong> — Halaman khusus analisis PDRB, IPM, Kemiskinan &amp; NTP, serta Kependudukan &amp; TPT menggunakan 7 komponen grafik SVG interaktif.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BAB 5 -->
+    <h2 class="section-title">5. Desain Machine Learning &amp; Chatbot STATIX 2.0</h2>
+
+    <h3 class="subsection-title">5.1 Empat Modul Machine Learning (<code>ml-pipeline/src/train_models.py</code>)</h3>
+    <ul>
+      <li><strong>Time Series Forecasting (2026–2030):</strong> Memprediksi 6 indikator utama per wilayah menggunakan regresi tren historis (2015–2025) dengan batas pengaman domain statistik, metrik akurasi <em>MAPE</em>, serta interval kepercayaan 95% (<code>Z = 1.96</code>).</li>
+      <li><strong>K-Means Regional Clustering + 2D PCA:</strong> Memetakan 13 Kab/Kota ke dalam 4 klaster: <em>Cluster A</em> (Industri Hilirisasi: Morowali, Morowali Utara), <em>Cluster B</em> (Perkotaan/Jasa: Kota Palu), <em>Cluster C</em> (Agraris/Maritim Unggulan: Banggai, Parigi Moutong, Poso), dan <em>Cluster D</em> (Prioritas Akselerasi Pembangunan).</li>
+      <li><strong>Isolation Forest Anomaly Detection:</strong> Menggunakan faktor kontaminasi <code>0.20</code>; menandai lonjakan pertumbuhan PDRB ekstrem di Kab. Morowali (<code>+24.85%</code>) dan Morowali Utara (<code>+21.40%</code>) serta disparitas spasial kemiskinan di Kab. Donggala (<code>16.48%</code>).</li>
+      <li><strong>Policy Impact Simulator (What-If + SHAP):</strong> Menghitung sensitivitas ekonometrik terhadap baseline provinsi (<code>IPM 71.38</code>, <code>Kemiskinan 11.77%</code>, <code>PDRB 11.91%</code>) dan menampilkan kontribusi persentase tiap variabel kebijakan.</li>
+    </ul>
+
+    <h3 class="subsection-title">5.2 STATIX BPS AI Assistant 2.0 (<code>FloatingChatbot.tsx</code>)</h3>
+    <p>
+      Widget chatbot mengambang tersedia di seluruh halaman, mengirim konteks hingga 8 pesan terakhir ke <code>https://bps-ai-backend.vercel.app/api/v1/chat</code>. Selain teks Markdown, fungsi <code>generateVisualWidgets()</code> mendeteksi topik (inflasi, IPM, kemiskinan, PDRB, ketenagakerjaan) untuk menampilkan <strong>KeyCards</strong> dan komponen <strong>ChatInteractiveChart</strong> yang dapat diubah secara langsung antara tampilan <em>Bar</em>, <em>Line</em>, dan <em>Pie (%)</em>.
+    </p>
+
+    <!-- BAB 6 -->
+    <h2 class="section-title">6. Kontrak REST API &amp; Strategi Keandalan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Endpoint</th>
+          <th style="width: 12%;">Method</th>
+          <th>Fungsi &amp; Fallback Client</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/api/dashboard</code></td>
+          <td>GET</td>
+          <td>6 KPI Sulteng + benchmark Nasional; fallback statis di <code>lib/api.ts</code>.</td>
+        </tr>
+        <tr>
+          <td><code>/api/regencies</code></td>
+          <td>GET</td>
+          <td>Data 13 Kab/Kota (kode <code>7201</code>–<code>7212</code>, <code>7271</code>); fallback array 13 wilayah.</td>
+        </tr>
+        <tr>
+          <td><code>/api/ml/forecast?kode=&amp;indicator=</code></td>
+          <td>GET</td>
+          <td>Time series historis &amp; prediksi 2026–2030; timeout 3 detik &rarr; <code>ML_FORECAST_DATA</code>.</td>
+        </tr>
+        <tr>
+          <td><code>/api/ml/clusters</code></td>
+          <td>GET</td>
+          <td>Definisi 4 cluster + koordinat PCA; timeout 3 detik &rarr; <code>ML_CLUSTERS_DATA</code>.</td>
+        </tr>
+        <tr>
+          <td><code>/api/ml/anomalies</code></td>
+          <td>GET</td>
+          <td>Hasil deteksi Isolation Forest; timeout 3 detik &rarr; <code>ML_ANOMALIES_DATA</code>.</td>
+        </tr>
+        <tr>
+          <td><code>/api/ml/simulate-policy</code></td>
+          <td>POST</td>
+          <td>Simulasi dampak kebijakan; timeout 3 detik &rarr; kalkulasi ekonometrik client-side.</td>
+        </tr>
+        <tr>
+          <td><code>/api/ai-insight</code></td>
+          <td>POST</td>
+          <td>Ringkasan analitik otomatis 5 poin; fallback narasi lokal di <code>lib/api.ts</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BAB 7 -->
+    <h2 class="section-title">7. Panduan Clone, Instalasi &amp; Skenario Presentasi</h2>
+    <pre>git clone https://github.com/AndiFaturrahman/Web_Dashboard_Chatbot_BPSSulteng.git
+cd "Web_Dashboard_Chatbot_BPSSulteng/web(next.js)/frontend"
+npm install
+npm run dev</pre>
+    <p>
+      Setelah server development aktif di <code>http://localhost:3000</code>, alur presentasi yang disarankan (5–7 menit):
+    </p>
+    <ol>
+      <li><strong>Dashboard Eksekutif (<code>/dashboard</code>):</strong> Jelaskan perbandingan 6 KPI Sulteng terhadap rata-rata Nasional serta visualisasi Heatmap &amp; Spider Radar.</li>
+      <li><strong>Peta Spasial (<code>/peta</code>):</strong> Ganti metrik ke <em>Pertumbuhan PDRB</em> lalu <em>Kemiskinan</em>, kemudian klik node Morowali dan Donggala untuk menunjukkan ketimpangan wilayah.</li>
+      <li><strong>AI Predictive Analytics (<code>/forecasting</code>, <code>/clustering</code>, <code>/anomaly</code>):</strong> Demonstrasikan proyeksi 2030, pengelompokan 4 cluster PCA, dan deteksi 3 wilayah anomali.</li>
+      <li><strong>Simulator Kebijakan (<code>/simulator</code>):</strong> Geser slider investasi pendidikan/infrastruktur untuk memperlihatkan simulasi real-time IPM &amp; kemiskinan.</li>
+      <li><strong>STATIX Chatbot 2.0:</strong> Buka tombol chat di kanan bawah, klik chip topik cepat, lalu ubah tipe visualisasi grafik (<em>Bar &rarr; Line &rarr; Pie %</em>) langsung di dalam percakapan.</li>
+    </ol>
+
+    <!-- BAB 8 -->
+    <h2 class="section-title">8. Kesimpulan</h2>
+    <p>
+      Sistem <strong>STATIX Web (Next.js)</strong> telah siap di-clone dan dipresentasikan secara langsung baik dalam mode <em>standalone</em> maupun <em>fullstack</em>. Struktur modular pada App Router, pemisahan tipe data TypeScript, keberadaan modul Machine Learning yang dapat dijelaskan (<em>explainable</em>), serta strategi <em>graceful fallback</em> memastikan aplikasi tetap stabil dan informatif selama sesi pemaparan di lingkungan BPS Provinsi Sulawesi Tengah.
+    </p>
+
+    <div class="footer-note">
+      <span>STATIX — BPS Provinsi Sulawesi Tengah (Domain 7200)</span>
+      <span>Dokumen Technical Design &amp; Laporan Sistem Web Next.js</span>
+    </div>
+  </div>
+
+</body>
+</html>
