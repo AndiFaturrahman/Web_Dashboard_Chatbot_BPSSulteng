@@ -60,7 +60,8 @@ streamlit run app.py
 
 ## 📚 Dokumentasi & Laporan Sistem (Versi Web Next.js)
 
+- **Laporan Sistem PDF (Langsung Buka / Unduh):** [docs/LAPORAN_TEKNIS_STATIX_WEB_NEXTJS.pdf](docs/LAPORAN_TEKNIS_STATIX_WEB_NEXTJS.pdf)
 - **Technical Design Document (Markdown):** [web(next.js)/docs/TECHNICAL_DESIGN.md](web(next.js)/docs/TECHNICAL_DESIGN.md)
-- **Laporan Sistem & Arsitektur (HTML Siap Cetak / Save-to-PDF):** [docs/laporan_statix_web_nextjs.html](docs/laporan_statix_web_nextjs.html)
+- **Laporan Sistem HTML (Sumber Cetak):** [docs/laporan_statix_web_nextjs.html](docs/laporan_statix_web_nextjs.html)
 - **Arsitektur Sistem Ringkas:** [web(next.js)/docs/architecture.md](web(next.js)/docs/architecture.md)
 - **Referensi Endpoint API:** [web(next.js)/docs/api.md](web(next.js)/docs/api.md)
